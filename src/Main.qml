@@ -172,7 +172,7 @@ ApplicationWindow {
         if (a.width > 0 && a.height > 0)
             return a
         const w = Screen.desktopAvailableWidth, h = Screen.desktopAvailableHeight
-        return visible ? Qt.size(Math.min(Screen.width, w), Math.min(Screen.height, h)) : Qt.size(w, h)
+        return Qt.size(Math.min(Screen.width, w), Math.min(Screen.height, h))
     }
     function sizeTo(naturalWidth, naturalHeight) {
         sized = true
