@@ -165,11 +165,14 @@ ApplicationWindow {
         width = w
         height = h
     }
-    // Where the window opens: Hyprland's focused monitor, as Qt's Screen
-    // spans every monitor until the window is mapped.
+    // Qt knows the window's output once it's mapped. Before that, Hyprland
+    // opens it on the focused output.
     function area() {
-        const a = backend.screenArea()
-        return a.width > 0 ? a : Qt.size(Screen.desktopAvailableWidth, Screen.desktopAvailableHeight)
+        const a = backend.screenArea(visible ? Screen.name : "")
+        if (a.width > 0 && a.height > 0)
+            return a
+        const w = Screen.desktopAvailableWidth, h = Screen.desktopAvailableHeight
+        return visible ? Qt.size(Math.min(Screen.width, w), Math.min(Screen.height, h)) : Qt.size(w, h)
     }
     function sizeTo(naturalWidth, naturalHeight) {
         sized = true
